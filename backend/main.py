@@ -1,5 +1,6 @@
 from backend.preprocessor import preprocess
-
+from backend.intent_classifier import classify_intent
+from backend.response_handler import generate_response
 def main():
     print("""================================================================
 SmartAssist AI
@@ -10,11 +11,15 @@ SmartAssist AI
 
     while True:
         message = input("You: ")
-        message = preprocess(message)
-        if message == 'exit':
+        cleaned_message = preprocess(message)
+
+        if cleaned_message == 'exit':
             print("Thank you for using SmartAssist, Have a Good Day!")
             break
-        print(message)
+
+        intent = classify_intent(cleaned_message)
+        response = generate_response(intent)
+        print("SmartAssist:", response)
 
 
 if __name__ == "__main__":
